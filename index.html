@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Stack Tower</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { overflow: hidden; background: #1a1a2e; font-family: 'Segoe UI', system-ui, sans-serif; }
+  canvas { display: block; }
+
+  #ui { position: fixed; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 10; }
+
+  #hud { display: none; padding: 20px; }
+  #hud .stat { color: #fff; font-size: 18px; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+  #hud .stat span { font-weight: 700; font-size: 22px; }
+
+  .overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 20; pointer-events: all;
+  }
+
+  #start-screen { background: rgba(26, 26, 46, 0.95); }
+  #start-screen h1 {
+    font-size: clamp(48px, 10vw, 80px); color: #fff; letter-spacing: 8px;
+    text-shadow: 0 0 40px rgba(255, 107, 107, 0.6), 0 4px 20px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: #fff; border: none; padding: 16px 48px; font-size: 20px;
+    font-weight: 700; letter-spacing: 3px; border-radius: 50px;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(238, 90, 36, 0.4);
+    pointer-events: all;
+  }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 6px 30px rgba(238, 90, 36, 0.6); }
+  .btn:active { transform: scale(0.97); }
+
+  #game-over {
+    background: rgba(26, 26, 46, 0.92); display: none;
+  }
+  #game-over h2 { font-size: 42px; color: #ff6b6b; margin-bottom: 20px; letter-spacing: 4px; }
+  #game-over .final-score { font-size: 64px; color: #fff; font-weight: 700; margin-bottom: 8px; }
+  #game-over .detail { font-size: 18px; color: #aaa; margin-bottom: 6px; }
+  #game-over .btn { margin-top: 30px; }
+
+  #perfect-text {
+    position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 36px; font-weight: 700; color: #ffd700; letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    opacity: 0; transition: none; pointer-events: none; z-index: 15;
+  }
+</style>
+    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://humanpages.ai/stack-tower/preview.png","button":{"title":"Play Stack Tower","action":{"type":"launch_frame","name":"Stack Tower","url":"https://humanpages.ai/stack-tower/","splashImageUrl":"https://humanpages.ai/stack-tower/icon.png","splashBackgroundColor":"#1a1a2e"}}}' />
+    <meta property="og:title" content="Stack Tower — LastTokens" />
+    <meta property="og:description" content="Tap to stack blocks perfectly. How high can you go?" />
+    <meta property="og:image" content="https://humanpages.ai/stack-tower/preview.png" />
+    <meta property="og:type" content="website" />
+</head>
+<body>
+
+<div id="ui">
+  <div id="hud">
+    <div class="stat">SCORE <span id="score-val">0</span></div>
+    <div class="stat">HEIGHT <span id="height-val">0</span></div>
+    <div class="stat">STREAK <span id="streak-val">0</span></div>
+  </div>
+</div>
+
+<div id="start-screen" class="overlay">
+  <h1>STACK TOWER</h1>
+  <button class="btn" id="play-btn">PLAY</button>
+</div>
+
+<div id="game-over" class="overlay">
+  <h2>GAME OVER</h2>
+  <div class="final-score" id="final-score">0</div>
+  <div class="detail" id="final-height">Height: 0</div>
+  <div class="detail" id="final-best">Best: 0</div>
+  <button class="btn" id="retry-btn">RETRY</button>
+</div>
+
+<div id="perfect-text">PERFECT!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+
+    <!-- Farcaster Mini App SDK -->
+    <script type="module">
+      import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk';
+      // Signal ready to dismiss splash screen
+      sdk.actions.ready().catch(() => {});
+      // Expose for optional use (share scores, etc)
+      window.farcasterSDK = sdk;
+    </script>
+</body>
+</html>
